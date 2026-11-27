@@ -14,7 +14,7 @@ import { loadAppLimitState } from "../appLimits";
 
 type HonoContext = Context<{ Bindings: Env }>;
 
-const DEFAULT_BASE_DOMAIN = "w7s.cloud";
+const DEFAULT_BASE_DOMAIN = "w7s.io";
 const DOCS_URL = "https://www.w7s.io/docs/";
 const AGENT_DOCS_URL = "https://www.w7s.io/docs/agent-api/";
 const SERVICE_NAME = "W7S Cloud Agent API";

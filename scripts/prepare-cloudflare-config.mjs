@@ -2,7 +2,8 @@ import { mkdir, writeFile } from "node:fs/promises";
 
 const apiToken = process.env.CLOUDFLARE_API_TOKEN?.trim();
 const accountId = process.env.CLOUDFLARE_ACCOUNT_ID?.trim() || process.env.ACCOUNT_ID?.trim();
-const zoneName = process.env.W7S_ZONE_NAME?.trim() || "w7s.cloud";
+const zoneName = process.env.W7S_ZONE_NAME?.trim() || "w7s.io";
+const legacyBaseDomains = process.env.W7S_LEGACY_BASE_DOMAINS?.trim() || "w7s.cloud";
 const deploymentsKvName = process.env.W7S_DEPLOYMENTS_KV_NAME?.trim() || "w7s-io-deployments";
 const staticBucketName = process.env.W7S_STATIC_ASSETS_BUCKET?.trim() || "w7s-io-static-assets";
 const dispatchNamespace = process.env.W7S_DISPATCH_NAMESPACE?.trim() || "w7s-isolate";
@@ -185,6 +186,7 @@ const config = {
   ],
   vars: {
     W7S_BASE_DOMAIN: zoneName,
+    W7S_LEGACY_BASE_DOMAINS: legacyBaseDomains,
     W7S_WORKER_NAME: workerName,
     CLOUDFLARE_DISPATCH_NAMESPACE: dispatchNamespace,
     CLOUDFLARE_ISOLATE_COMPATIBILITY_DATE: compatibilityDate,
@@ -285,6 +287,7 @@ console.log(
       generated: "wrangler.generated.jsonc",
       secretsFile: ".wrangler/secrets.json",
       zoneName,
+      legacyBaseDomains,
       zoneId,
       deploymentsKvName,
       deploymentsKvId: kvNamespaceId,

@@ -10,7 +10,7 @@ W7S has two observability paths:
 Read per-repository platform analytics with a GitHub Actions OIDC token for the repo:
 
 ```sh
-curl "https://w7s.cloud/api/v1/analytics/<owner>/<repo>?hours=24&limit=50" \
+curl "https://w7s.io/api/v1/analytics/<owner>/<repo>?hours=24&limit=50" \
   -H "Authorization: Bearer $GITHUB_ACTIONS_OIDC_TOKEN"
 ```
 
@@ -104,7 +104,7 @@ Every native backend uploaded by W7S gets a `tail_consumers` entry pointing at t
 Read logs with a GitHub Actions OIDC token for the repo:
 
 ```sh
-curl "https://w7s.cloud/api/v1/logs/<owner>/<repo>?hours=1&limit=100" \
+curl "https://w7s.io/api/v1/logs/<owner>/<repo>?hours=1&limit=100" \
   -H "Authorization: Bearer $GITHUB_ACTIONS_OIDC_TOKEN"
 ```
 

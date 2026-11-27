@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 const require = createRequire(import.meta.url);
 
 const DEFAULT_PORT = 8787;
-const DEFAULT_BASE_DOMAIN = "local.w7s.cloud";
+const DEFAULT_BASE_DOMAIN = "local.w7s.io";
 const DEFAULT_COMPATIBILITY_DATE = "2025-09-24";
 const STATIC_ROOTS = [
   "frontend/dist",
@@ -31,7 +31,7 @@ Options:
   --owner <slug>           GitHub owner/org slug. Inferred from git remote when possible.
   --repo <slug>            GitHub repo slug. Inferred from package.json or cwd.
   --environment <name>     W7S environment. Defaults to production.
-  --base-domain <domain>   Local W7S base domain. Defaults to local.w7s.cloud.
+  --base-domain <domain>   Local W7S base domain. Defaults to local.w7s.io.
   --port <port>            Local workerd HTTP port. Defaults to 8787.
   --frontend <dir>         Static output directory. Auto-detected by W7S conventions.
   --backend <url>          Backend/dev server origin to proxy after stripping the repo prefix.

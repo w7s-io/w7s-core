@@ -3,13 +3,13 @@
 ## Public URL Shape
 
 ```text
-https://<org>.w7s.cloud/<repo>/<path>
+https://<org>.w7s.io/<repo>/<path>
 ```
 
 Non-production branch deployments use a branch-prefixed host:
 
 ```text
-https://<branch-environment>--<org>.w7s.cloud/<repo>/<path>
+https://<branch-environment>--<org>.w7s.io/<repo>/<path>
 ```
 
 The branch portion is the W7S environment name, not the raw Git branch. W7S lowercases it, replaces runs of characters outside `a-z`, `0-9`, and `-` with `-`, collapses repeated hyphens, trims leading/trailing hyphens, and caps it at 63 characters. For example, `feature/API.v2_test` becomes `feature-api-v2-test`.
@@ -17,15 +17,15 @@ The branch portion is the W7S environment name, not the raw Git branch. W7S lowe
 If a GitHub repo has the same name as the org/user, W7S also mounts that repo at the org root:
 
 ```text
-https://<org>.w7s.cloud/<path>
+https://<org>.w7s.io/<path>
 ```
 
 Examples:
 
 ```text
-https://guerrerocarlos.w7s.cloud/
-https://guerrerocarlos.w7s.cloud/w7s-io-demo/
-https://guerrerocarlos.w7s.cloud/w7s-io-demo/api/hello
+https://guerrerocarlos.w7s.io/
+https://guerrerocarlos.w7s.io/w7s-io-demo/
+https://guerrerocarlos.w7s.io/w7s-io-demo/api/hello
 ```
 
 ## Host Resolution
@@ -35,20 +35,20 @@ https://guerrerocarlos.w7s.cloud/w7s-io-demo/api/hello
 Default base domain:
 
 ```text
-w7s.cloud
+w7s.io
 ```
 
 Supported host forms:
 
-- `<org>.w7s.cloud`
+- `<org>.w7s.io`
   - environment candidates: `production`
-- `<branch>--<org>.w7s.cloud`
+- `<branch>--<org>.w7s.io`
   - environment candidates: sanitized `<branch>`, then `production`
-- `dev-<org>.w7s.cloud`
+- `dev-<org>.w7s.io`
   - environment candidates: `dev`, then `production`
-- `staging-<org>.w7s.cloud`
+- `staging-<org>.w7s.io`
   - environment candidates: `staging`, then `production`
-- `preview-<org>.w7s.cloud`
+- `preview-<org>.w7s.io`
   - environment candidates: `preview`, then `production`
 
 Reserved labels such as `www`, `api`, and `app` are not treated as org hosts.
@@ -75,9 +75,9 @@ github.com/guerrerocarlos/guerrerocarlos
 can serve:
 
 ```text
-https://guerrerocarlos.w7s.cloud/
-https://guerrerocarlos.w7s.cloud/api/status
-https://guerrerocarlos.w7s.cloud/assets/app.js
+https://guerrerocarlos.w7s.io/
+https://guerrerocarlos.w7s.io/api/status
+https://guerrerocarlos.w7s.io/assets/app.js
 ```
 
 Repo-prefixed deployments keep priority. If `guerrerocarlos/w7s-io-demo` exists, then `/w7s-io-demo/*` routes to that repo before W7S tries the org-root app.
@@ -116,7 +116,7 @@ For path routes under a hostname that already has a root mapping, the root repo 
 
 Path routes work without this declaration. Deploy responses include a warning until the root repo explicitly allows the delegated path.
 
-Deployments can opt out of default `*.w7s.cloud` routing in `w7s.json`:
+Deployments can opt out of default `*.w7s.io` routing in `w7s.json`:
 
 ```json
 {
@@ -126,7 +126,7 @@ Deployments can opt out of default `*.w7s.cloud` routing in `w7s.json`:
 }
 ```
 
-When disabled, the deployment only serves through attached custom domains from `CNAME`. Requests to the default `w7s.cloud` route behave as if that deployment is not present.
+When disabled, the deployment only serves through attached custom domains from `CNAME`. Requests to the default `w7s.io` route behave as if that deployment is not present.
 
 Reserved platform paths:
 
@@ -200,7 +200,7 @@ Example:
 
 ```text
 Incoming:
-  https://guerrerocarlos.w7s.cloud/w7s-io-demo/api/hello
+  https://guerrerocarlos.w7s.io/w7s-io-demo/api/hello
 
 Dispatched to user Worker as:
   /api/hello

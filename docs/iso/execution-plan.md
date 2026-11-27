@@ -6,7 +6,7 @@ Goal: create a usable compliance operating model.
 
 1. Name the compliance owner.
 2. Name the technical control owner for each production repo.
-3. Confirm certification scope for `w7s.cloud`, `account.w7s.io`, and `w7s.io`.
+3. Confirm certification scope for `w7s.io`, `account.w7s.io`, and `w7s.io`.
 4. Create an evidence storage location with restricted access.
 5. Decide target auditor or readiness consultant.
 6. Define the first audit window.

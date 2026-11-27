@@ -50,14 +50,14 @@ x-w7s-original-path
 Local W7S URL shape:
 
 ```text
-http://<org>.local.w7s.cloud:8787/<repo>/
-http://<branch>--<org>.local.w7s.cloud:8787/<repo>/
+http://<org>.local.w7s.io:8787/<repo>/
+http://<branch>--<org>.local.w7s.io:8787/<repo>/
 ```
 
-If local DNS for `local.w7s.cloud` is not available, pass the host header directly:
+If local DNS for `local.w7s.io` is not available, pass the host header directly:
 
 ```sh
-curl -H "host: guerrerocarlos.local.w7s.cloud" http://127.0.0.1:8787/w7s-io-demo/
+curl -H "host: guerrerocarlos.local.w7s.io" http://127.0.0.1:8787/w7s-io-demo/
 ```
 
 Useful options:
@@ -143,8 +143,8 @@ The checked-in `wrangler.jsonc` contains current production bindings for local W
 6. Verify health:
 
    ```sh
-   curl -fsS https://w7s.cloud/health
-   curl -fsS https://w7s.cloud/api/v1/health
+   curl -fsS https://w7s.io/health
+   curl -fsS https://w7s.io/api/v1/health
    ```
 
    The response includes `commitId`, `branch`, and `deployedAt` for GitHub Actions deploys.
@@ -174,18 +174,18 @@ https://github.com/w7s-io/w7s-cloud/tree/main/.github/actions/w7s-deploy
 If a repo deployed successfully but the public URL fails:
 
 1. Confirm W7S deploy response has `status: success`.
-2. Confirm `*.w7s.cloud/*` route is attached to `w7s-io`.
+2. Confirm `*.w7s.io/*` route is attached to `w7s-io`.
 3. Confirm wildcard DNS resolves:
 
    ```sh
-   getent hosts <org>.w7s.cloud
+   getent hosts <org>.w7s.io
    ```
 
 4. Test the core health endpoint:
 
    ```sh
-   curl -fsS https://w7s.cloud/health
-   curl -fsS https://w7s.cloud/api/v1/health
+   curl -fsS https://w7s.io/health
+   curl -fsS https://w7s.io/api/v1/health
    ```
 
 If DNS is missing, routing code will not run.

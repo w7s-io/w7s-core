@@ -25,7 +25,7 @@ export const isAllowedSetCookie = (cookie: string, baseDomain: string) => {
   return domain !== normalizeDomain(baseDomain);
 };
 
-export const enforceCookiePolicy = (response: Response, baseDomain = "w7s.cloud") => {
+export const enforceCookiePolicy = (response: Response, baseDomain = "w7s.io") => {
   const cookies = responseSetCookies(response.headers);
   if (cookies.length === 0) return response;
 

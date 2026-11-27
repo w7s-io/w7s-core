@@ -3,7 +3,7 @@
 ## Endpoint
 
 ```text
-POST https://w7s.cloud/api/v1/deploy
+POST https://w7s.io/api/v1/deploy
 ```
 
 The body must be a zip archive of the full repository or a deployable subdirectory.
@@ -31,7 +31,7 @@ The official `w7s-io/w7s-cloud@v1` action writes these headers from the workflow
 
 ## Authentication
 
-W7S authenticates deploys with a GitHub Actions OIDC JWT. The token must be issued by `https://token.actions.githubusercontent.com`, use `w7s.cloud`, `https://w7s.cloud`, or the default GitHub owner URL as the audience, and include a `repository` claim matching `x-github-repository`.
+W7S authenticates deploys with a GitHub Actions OIDC JWT. The token must be issued by `https://token.actions.githubusercontent.com`, use `w7s.io`, `https://w7s.io`, or the default GitHub owner URL as the audience, and include a `repository` claim matching `x-github-repository`.
 
 Workflows must grant OIDC token access:
 
@@ -60,19 +60,19 @@ Environment names are DNS-safe. W7S lowercases the branch or explicit override, 
 Production deployments are served from:
 
 ```text
-https://<org>.w7s.cloud/<repo>/
+https://<org>.w7s.io/<repo>/
 ```
 
 Non-production branch deployments are served from:
 
 ```text
-https://<branch-environment>--<org>.w7s.cloud/<repo>/
+https://<branch-environment>--<org>.w7s.io/<repo>/
 ```
 
 For example, branch `feature/API.v2_test` is stored as environment `feature-api-v2-test` and served from:
 
 ```text
-https://feature-api-v2-test--<org>.w7s.cloud/<repo>/
+https://feature-api-v2-test--<org>.w7s.io/<repo>/
 ```
 
 ## Archive Layout
@@ -222,7 +222,7 @@ Example:
 
 Managed storage is scoped to `<environment>/<owner>/<repo>/<binding>`, so redeploys reuse durable resources while non-production branches get separate resources.
 
-`routing.defaultDomain` controls whether a deployment is served from the default `*.w7s.cloud` URL. It defaults to `true`. Set it to `false` when the app should only be reachable through a custom domain declared in `CNAME`:
+`routing.defaultDomain` controls whether a deployment is served from the default `*.w7s.io` URL. It defaults to `true`. Set it to `false` when the app should only be reachable through a custom domain declared in `CNAME`:
 
 ```json
 {
@@ -232,7 +232,7 @@ Managed storage is scoped to `<environment>/<owner>/<repo>/<binding>`, so redepl
 }
 ```
 
-When `routing.defaultDomain` is `false`, the archive must include a `CNAME` file and at least one custom domain must attach successfully. If the `CNAME` claim is missing or blocked, the deploy fails instead of publishing a default `w7s.cloud` URL.
+When `routing.defaultDomain` is `false`, the archive must include a `CNAME` file and at least one custom domain must attach successfully. If the `CNAME` claim is missing or blocked, the deploy fails instead of publishing a default `w7s.io` URL.
 
 D1 migrations are read from the configured migrations directory, sorted by filename, and applied once. W7S tracks applied migration filenames in `_w7s_migrations` inside the app database.
 
@@ -355,9 +355,9 @@ Requests under a path entry are routed to the app with the path prefix stripped,
 
 Path mappings are merged per hostname. A redeploy of the root hostname app keeps sibling path routes from other repos, so a root `www.omattic.com` deploy does not remove `www.omattic.com/compress-video`.
 
-The actual DNS record still has to resolve to Cloudflare. For a typical proxied Cloudflare zone, create a `CNAME` record for each host, including branch-prefixed hosts you want to use, that points at `w7s.cloud`.
+The actual DNS record still has to resolve to Cloudflare. For a typical proxied Cloudflare zone, create a `CNAME` record for each host, including branch-prefixed hosts you want to use, that points at `w7s.io`.
 
-For Cloudflare for SaaS custom hostnames, point customer DNS at the configured SaaS CNAME target, such as `customers.w7s.cloud`, and complete the Cloudflare certificate validation records returned in `customDomainProvisioning` or `customDomainWarnings`.
+For Cloudflare for SaaS custom hostnames, point customer DNS at the configured SaaS CNAME target, such as `customers.w7s.io`, and complete the Cloudflare certificate validation records returned in `customDomainProvisioning` or `customDomainWarnings`.
 
 Custom-domain ownership is intentionally low-friction:
 
@@ -666,19 +666,19 @@ Unexpected deployment failures return JSON with HTTP `500`, an `x-w7s-diagnostic
 The GitHub token for the source repository can retrieve the retained record:
 
 ```sh
-curl "https://w7s.cloud/api/v1/deploy/failures/<diagnostic-id>" \
+curl "https://w7s.io/api/v1/deploy/failures/<diagnostic-id>" \
   -H "Authorization: Bearer $GITHUB_ACTIONS_OIDC_TOKEN"
 ```
 
 Only a token authorized for the recorded source repository can read the record. Expected validation, authorization, and quota responses retain their existing non-500 status codes and do not create a failure diagnostic.
 
-When a custom domain is blocked, the deployment still publishes and returns the normal `w7s.cloud` URL unless `routing.defaultDomain` is `false`:
+When a custom domain is blocked, the deployment still publishes and returns the normal `w7s.io` URL unless `routing.defaultDomain` is `false`:
 
 ```json
 {
   "status": "success",
   "data": {
-    "url": "https://guerrerocarlos.w7s.cloud/whereis/",
+    "url": "https://guerrerocarlos.w7s.io/whereis/",
     "blockedCustomDomains": [
       {
         "hostname": "whereis.carlosguerrero.com",
@@ -701,7 +701,7 @@ For same-name repos, the public URL is the org root. A deploy from `guerrerocarl
 {
   "status": "success",
   "data": {
-    "url": "https://guerrerocarlos.w7s.cloud/"
+    "url": "https://guerrerocarlos.w7s.io/"
   }
 }
 ```

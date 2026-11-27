@@ -1,5 +1,9 @@
 # W7S Core Agent Decisions
 
+## 2026-11-27: W7S uses w7s.io as its canonical platform domain
+
+The control plane is `https://w7s.io/api/v1/*`, and default application URLs use `https://<owner>.w7s.io/<repo>/`. The existing W7S docs deployment continues to own the non-platform paths on the `w7s.io` apex. Core reserves platform control paths before application dispatch. `w7s.cloud` remains attached as a compatibility domain so existing deployments and pinned clients keep working while official tooling and documentation migrate to `w7s.io`.
+
 ## 2026-11-13: SaaS provisioning does not require Custom Metadata
 
 Omit `custom_metadata` from Custom Hostname creation. Cloudflare gates that optional feature behind an account entitlement; including it blocked external-domain deployment for Be Fluent Kids. W7S stores repository, environment, and path routing in its own domain mappings and does not consume `request.cf.hostMetadata`. Existing hostname reuse, certificate validation, ownership checks, and optional custom origins remain unchanged.

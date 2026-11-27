@@ -11,14 +11,14 @@ Every repo usage event is also aggregated into owner-level and global daily roll
 Read one repo's usage for one day:
 
 ```sh
-curl "https://w7s.cloud/api/v1/usage/<owner>/<repo>?date=2026-05-26" \
+curl "https://w7s.io/api/v1/usage/<owner>/<repo>?date=2026-05-26" \
   -H "Authorization: Bearer $GITHUB_ACTIONS_OIDC_TOKEN"
 ```
 
 Include hourly Cloudflare records:
 
 ```sh
-curl "https://w7s.cloud/api/v1/usage/<owner>/<repo>?date=2026-05-26&include=hourly" \
+curl "https://w7s.io/api/v1/usage/<owner>/<repo>?date=2026-05-26&include=hourly" \
   -H "Authorization: Bearer $GITHUB_ACTIONS_OIDC_TOKEN"
 ```
 
@@ -36,7 +36,7 @@ Without an override, usage reads default to `production`.
 Read the effective limit policy without usage counters:
 
 ```sh
-curl "https://w7s.cloud/api/v1/limits/<owner>/<repo>" \
+curl "https://w7s.io/api/v1/limits/<owner>/<repo>" \
   -H "Authorization: Bearer $GITHUB_ACTIONS_OIDC_TOKEN"
 ```
 

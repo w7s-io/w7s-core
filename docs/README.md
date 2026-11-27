@@ -7,7 +7,7 @@ Start here:
 1. [Architecture](./architecture.md): what the core does and what it intentionally does not do.
 2. [Deploy API](./deploy-api.md): `POST /api/v1/deploy`, archive expectations, auth, and response shape.
 3. [Agent API](./agent-api.md): read-only agent discovery and repo infrastructure inspection.
-4. [Runtime Routing](./runtime-routing.md): how `https://<org>.w7s.cloud/<repo>/*` and same-name org root apps are resolved.
+4. [Runtime Routing](./runtime-routing.md): how `https://<org>.w7s.io/<repo>/*` and same-name org root apps are resolved.
 5. [Cloudflare Operations](./cloudflare-ops.md): bindings, GitHub Actions, wildcard cutover, DNS, and required permissions.
 6. [Usage Accounting](./usage-accounting.md): per-app daily usage rollups, warning thresholds, and hard daily limits.
 7. [Development And Testing](./development-and-testing.md): local commands, `w7s-local`, tests, and safe change workflow.
@@ -28,9 +28,9 @@ Start here:
 - optional `w7s.json` manifests declare per-app KV, R2, D1, Durable Objects, Hyperdrive, queues, schedules, workflows, vars, and secrets;
 - native backends receive `W7S_RPC`, `W7S_QUEUE`, `W7S_WORKFLOW`, and `W7S_AI` service bindings through the core;
 - static frontend output is published to R2 and served as static assets;
-- public repo apps are routed as `https://<org>.w7s.cloud/<repo>/*`;
-- same-name repos such as `github.com/<org>/<org>` can also serve `https://<org>.w7s.cloud/*`.
-- empty org roots such as `https://sadasant.w7s.cloud/` show deploy-help HTML;
+- public repo apps are routed as `https://<org>.w7s.io/<repo>/*`;
+- same-name repos such as `github.com/<org>/<org>` can also serve `https://<org>.w7s.io/*`.
+- empty org roots such as `https://sadasant.w7s.io/` show deploy-help HTML;
 - custom domains can be declared with `CNAME` when DNS is managed separately, with optional `_w7s.<zone>` TXT allowlists for ownership control. Branch deploys derive `<branch>--<hostname>` from the declared hostname.
 - optional Workers Analytics Engine writes provide core platform observability when `W7S_ANALYTICS_DATASET` is configured.
 - authenticated analytics reads expose those platform events through `/api/v1/analytics/<owner>/<repo>`.

@@ -14,7 +14,8 @@
     ]
   },
   "vars": {
-    "W7S_BASE_DOMAIN": "w7s.cloud",
+    "W7S_BASE_DOMAIN": "w7s.io",
+    "W7S_LEGACY_BASE_DOMAINS": "w7s.cloud",
     "W7S_WORKER_NAME": "w7s-io",
     "CLOUDFLARE_DISPATCH_NAMESPACE": "w7s-isolate",
     "CLOUDFLARE_ISOLATE_COMPATIBILITY_DATE": "2026-05-23",
@@ -67,13 +68,13 @@
   },
   "routes": [
     {
-      "pattern": "w7s.cloud",
+      "pattern": "w7s.io",
       "custom_domain": true
     },
     {
-      "pattern": "*.w7s.cloud/*",
+      "pattern": "*.w7s.io/*",
       "custom_domain": false,
-      "zone_id": "ab38dab446e5d4229068bc1ab1cd36ae"
+      "zone_name": "w7s.io"
     }
   ]
 }

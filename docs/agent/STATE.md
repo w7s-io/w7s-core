@@ -2,6 +2,7 @@
 
 ## Current Runtime State
 
+- 2026-11-27: `w7s.io` is the canonical W7S control-plane and default app domain. Core retains `w7s.cloud` as a compatibility domain while clients migrate. Both domain families resolve the same deployment records, but all generated URLs and official developer guidance use `w7s.io`.
 - 2026-11-13 17:58 UTC: runtime `aefbeda` verified through `/health`; Be Fluent Kids apex/www HTTP and HTTPS serve revision 3 and PNG with exact SHA-256 matches. Provider fallback origin `saas-origin.w7s.cloud` is active, with proxied AAAA `100::` and SaaS zone route `*/*` to `w7s-io`. The metadata and certificate fixes below passed live acceptance without changing customer DNS or nameservers.
 
 - 2026-11-13: external-domain provisioning no longer submits unused Cloudflare Custom Metadata. A regression test simulates an account rejecting that field and verifies the W7S mapping persists. Live Be Fluent Kids acceptance must be checked after deploying this fix.

@@ -15,14 +15,14 @@ npx w7s-local --command "npm run dev -- --host 127.0.0.1 --port 5173" --backend 
 Local W7S URL shape:
 
 ```text
-http://<owner>.local.w7s.cloud:8787/<repo>/
-http://<branch>--<owner>.local.w7s.cloud:8787/<repo>/
+http://<owner>.local.w7s.io:8787/<repo>/
+http://<branch>--<owner>.local.w7s.io:8787/<repo>/
 ```
 
-When DNS for `local.w7s.cloud` is not available locally, use the host header:
+When DNS for `local.w7s.io` is not available locally, use the host header:
 
 ```sh
-curl -H "host: acme.local.w7s.cloud" http://127.0.0.1:8787/app/
+curl -H "host: acme.local.w7s.io" http://127.0.0.1:8787/app/
 ```
 
 ## Options
@@ -32,7 +32,7 @@ curl -H "host: acme.local.w7s.cloud" http://127.0.0.1:8787/app/
 --owner <slug>           GitHub owner/org slug. Inferred from git remote when possible.
 --repo <slug>            GitHub repo slug. Inferred from package.json or cwd.
 --environment <name>     W7S environment. Defaults to production.
---base-domain <domain>   Local W7S base domain. Defaults to local.w7s.cloud.
+--base-domain <domain>   Local W7S base domain. Defaults to local.w7s.io.
 --port <port>            Local workerd HTTP port. Defaults to 8787.
 --frontend <dir>         Static output directory. Auto-detected by W7S conventions.
 --backend <url>          Backend/dev server origin to proxy after stripping the repo prefix.

@@ -91,6 +91,23 @@ const storeStaticDemoDeployment = async (env: ReturnType<typeof createTestEnv>) 
   storeStaticDeployment(env);
 
 describe("runtime router", () => {
+  it("serves canonical and legacy default domains from the same deployment during migration", async () => {
+    const env = createTestEnv({
+      W7S_BASE_DOMAIN: "w7s.io",
+      W7S_LEGACY_BASE_DOMAINS: "w7s.cloud"
+    });
+    await storeStaticDemoDeployment(env);
+
+    for (const host of ["w7s-io.w7s.io", "w7s-io.w7s.cloud"]) {
+      const response = await app.fetch(
+        new Request(`https://${host}/demo/`, { headers: { host } }),
+        env
+      );
+      expect(response.status).toBe(200);
+      await expect(response.text()).resolves.toContain("App");
+    }
+  });
+
   it("serves static assets from repo routes", async () => {
     const analytics = new MemoryAnalyticsEngine();
     const env = createTestEnv({

@@ -90,7 +90,7 @@ const publicDeploymentUrl = (
   customDomains: string[]
 ) => {
   if (customDomains[0]) return `https://${customDomains[0]}/`;
-  const baseDomain = env.W7S_BASE_DOMAIN?.trim() || "w7s.cloud";
+  const baseDomain = env.W7S_BASE_DOMAIN?.trim() || "w7s.io";
   const host =
     environment === "production"
       ? `${orgSlug}.${baseDomain}`

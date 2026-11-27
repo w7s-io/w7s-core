@@ -2,6 +2,7 @@ import type { DeployArchive } from "./archive";
 import { readTextFile } from "./archive";
 import type { Env } from "../env";
 import { normalizeSlug } from "../names";
+import { getPlatformBaseDomains } from "../runtime/host";
 import {
   loadCustomDomainMapping,
   loadCustomDomainRouteMapping,
@@ -325,12 +326,12 @@ const saasCustomOriginServer = (env: Env) => env.CLOUDFLARE_SAAS_CUSTOM_ORIGIN_S
 const resolveSaasZoneId = async (env: Env) => {
   const explicit = explicitSaasZoneId(env);
   if (explicit) return explicit;
-  const baseDomain = env.W7S_BASE_DOMAIN?.trim() || "w7s.cloud";
+  const baseDomain = env.W7S_BASE_DOMAIN?.trim() || "w7s.io";
   return (await findZoneForHostname(env, baseDomain)).id;
 };
 
 const cloudflareForSaasEnabled = (env: Env) =>
-  Boolean(explicitSaasZoneId(env) || env.W7S_BASE_DOMAIN?.trim() || "w7s.cloud");
+  Boolean(explicitSaasZoneId(env) || env.W7S_BASE_DOMAIN?.trim() || "w7s.io");
 
 const readCustomHostnameProvisioning = (
   env: Env,
@@ -517,8 +518,8 @@ export const planCustomDomainClaims = async (params: {
     const wildcardClaim = parentWildcard
       ? await loadCustomDomainRouteMapping(params.env, parentWildcard, "/")
       : null;
-    const baseDomain = params.env.W7S_BASE_DOMAIN?.trim().toLowerCase() || "w7s.cloud";
-    if (wildcard && (hostname === `*.${baseDomain}` || hostname.endsWith(`.${baseDomain}`))) {
+    const platformDomains = getPlatformBaseDomains(params.env);
+    if (wildcard && platformDomains.some((baseDomain) => hostname === `*.${baseDomain}` || hostname.endsWith(`.${baseDomain}`))) {
       throw new Error("Wildcard application domains cannot use the W7S platform domain.");
     }
     const zone = await lookupZoneForHostname(params.env, hostname);

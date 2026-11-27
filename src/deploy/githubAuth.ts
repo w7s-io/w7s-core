@@ -22,7 +22,12 @@ type GitHubOidcClaims = {
 const GITHUB_OIDC_ISSUER = "https://token.actions.githubusercontent.com";
 const GITHUB_OIDC_JWKS_URL = `${GITHUB_OIDC_ISSUER}/.well-known/jwks`;
 const GITHUB_OIDC_CLOCK_SKEW_SECONDS = 60;
-const W7S_OIDC_AUDIENCES = new Set(["w7s.cloud", "https://w7s.cloud"]);
+const W7S_OIDC_AUDIENCES = new Set([
+  "w7s.io",
+  "https://w7s.io",
+  "w7s.cloud",
+  "https://w7s.cloud"
+]);
 
 let githubOidcJwksCache:
   | {

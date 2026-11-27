@@ -13,9 +13,9 @@ This repo contains the public W7S worker, deploy API, runtime router, and storag
 - Cloudflare-style SSR output in `dist/server` plus assets in `dist/client` is supported;
 - `w7s.json` can declare per-app KV, R2, D1, Durable Objects, Hyperdrive, queues, schedules, workflows, vars, and secrets for native backends;
 - native backends receive internal `W7S_RPC`, `W7S_QUEUE`, and `W7S_WORKFLOW` service bindings for backend-to-backend calls, queue sends, and workflow starts;
-- static frontend assets publish to R2 and are served from `https://<org>.w7s.cloud/<repo>/*`.
-- same-name repos such as `github.com/<org>/<org>` can serve directly from `https://<org>.w7s.cloud/*`.
-- non-production branches serve from `https://<branch>--<org>.w7s.cloud/<repo>/*`.
+- static frontend assets publish to R2 and are served from `https://<org>.w7s.io/<repo>/*`.
+- same-name repos such as `github.com/<org>/<org>` can serve directly from `https://<org>.w7s.io/*`.
+- non-production branches serve from `https://<branch>--<org>.w7s.io/<repo>/*`.
 - `CNAME` can declare custom domains, with optional `_w7s.<zone>` TXT allowlists for ownership control. The `main` branch uses the declared hostname; other branches use `<branch>--<hostname>`.
 - optional Workers Analytics Engine writes track deploy, request, RPC, queue, schedule, and workflow events for platform observability.
 - per-app daily usage rollups, hourly Cloudflare analytics sync, warning thresholds, app suspension, and hard daily limits are exposed through an authenticated usage API.
@@ -28,7 +28,7 @@ This repo contains the public W7S worker, deploy API, runtime router, and storag
 Health is available at both `GET /health` and `GET /api/v1/health`. GitHub Actions deploys expose the deployed commit, branch, and UTC deployment timestamp in the health response.
 
 ```sh
-curl -X POST "https://w7s.cloud/api/v1/deploy" \
+curl -X POST "https://w7s.io/api/v1/deploy" \
   -H "Authorization: Bearer $GITHUB_ACTIONS_OIDC_TOKEN" \
   -H "x-github-repository: owner/repo" \
   -H "x-github-sha: $GITHUB_SHA" \
@@ -47,13 +47,13 @@ Without an override, `main` and `master` deploy to `production`; other branches 
 Production deployments are served from:
 
 ```text
-https://<org>.w7s.cloud/<repo>/
+https://<org>.w7s.io/<repo>/
 ```
 
 Non-production branch deployments are served from:
 
 ```text
-https://<branch-environment>--<org>.w7s.cloud/<repo>/
+https://<branch-environment>--<org>.w7s.io/<repo>/
 ```
 
 ## Usage API
@@ -61,7 +61,7 @@ https://<branch-environment>--<org>.w7s.cloud/<repo>/
 Daily usage rollups are available to callers with a GitHub Actions OIDC token for the target repository:
 
 ```sh
-curl "https://w7s.cloud/api/v1/usage/<owner>/<repo>?date=2026-05-26" \
+curl "https://w7s.io/api/v1/usage/<owner>/<repo>?date=2026-05-26" \
   -H "Authorization: Bearer $GITHUB_ACTIONS_OIDC_TOKEN"
 ```
 
@@ -75,7 +75,7 @@ Tracked metrics include deploys, runtime requests, Cloudflare-polled Worker/R2/K
 Effective limit policies are available separately:
 
 ```sh
-curl "https://w7s.cloud/api/v1/limits/<owner>/<repo>" \
+curl "https://w7s.io/api/v1/limits/<owner>/<repo>" \
   -H "Authorization: Bearer $GITHUB_ACTIONS_OIDC_TOKEN"
 ```
 
@@ -190,7 +190,7 @@ Optional app manifest:
 
 The optional `name` is the stable application identity. It lets multiple second-level folders in one repository deploy independently when each folder has its own `w7s.json`. Scripts, static assets, managed storage, Durable Objects, queues, schedules, workflows, usage, logs, routing, and cleanup are scoped by repository, application, and environment. Existing single-app repositories without `name` keep their legacy repository identity.
 
-`routing.defaultDomain=false` disables the generated `*.w7s.cloud` route. `routing.customDomainBranchMode="direct"` lets a non-main branch attach the hostname declared by its own `CNAME` directly, which is useful when permanent tenants are represented by branches. A direct-mode CNAME may use `{branch}` in the hostname, for example `{branch}.omattic.com/api`; W7S replaces it with the sanitized Git branch name before validating and attaching the route. The default mode remains `prefixed`, where non-main branches receive a branch-prefixed custom hostname.
+`routing.defaultDomain=false` disables the generated `*.w7s.io` route. `routing.customDomainBranchMode="direct"` lets a non-main branch attach the hostname declared by its own `CNAME` directly, which is useful when permanent tenants are represented by branches. A direct-mode CNAME may use `{branch}` in the hostname, for example `{branch}.omattic.com/api`; W7S replaces it with the sanitized Git branch name before validating and attaching the route. The default mode remains `prefixed`, where non-main branches receive a branch-prefixed custom hostname.
 
 D1 migration files are applied once in sorted order and tracked in the application database.
 
@@ -283,7 +283,7 @@ Optional notification secrets:
 
 Optional repo variables:
 
-- `W7S_ZONE_NAME`, default `w7s.cloud`
+- `W7S_ZONE_NAME`, default `w7s.io`
 - `W7S_DEPLOYMENTS_KV_NAME`, default `w7s-io-deployments`
 - `W7S_STATIC_ASSETS_BUCKET`, default `w7s-io-static-assets`
 - `W7S_DISPATCH_NAMESPACE`, default `w7s-isolate`
@@ -294,7 +294,7 @@ Optional repo variables:
 - `W7S_USER_WORKER_SUBREQUESTS`, default `25`
 - `W7S_TELEGRAM_EVENTS`, comma-separated event allowlist. Supported values: `all`, `deploy_success`, `deploy_warning`, `deploy_error`, `app_suspended`, `usage_collection_error`.
 
-Set `W7S_ATTACH_WILDCARD_ROUTE=true` only when this worker should attach the `*.w7s.cloud/*` route. Cloudflare rejects the deploy if another worker already owns that route.
+Set `W7S_ATTACH_WILDCARD_ROUTE=true` only when this worker should attach the `*.w7s.io/*` route. Cloudflare rejects the deploy if another worker already owns that route.
 
 ## Telegram Notifications
 
@@ -317,9 +317,9 @@ Wildcard DNS is intentionally managed manually. Before enabling the wildcard Wor
 
 - Type: `CNAME`
 - Name: `*`
-- Target: `w7s.cloud`
+- Target: `w7s.io`
 - Proxy status: proxied
 
-Custom-domain DNS is also manual. A root `CNAME` file can claim `app.example.com`; create DNS pointing that host to `w7s.cloud`. Add DNS for branch-prefixed hosts such as `dev--app.example.com` when those branch custom domains should resolve. Add TXT `_w7s.example.com` with values like `owner` or `owner/repo` to restrict which GitHub repos can use hostnames on that zone. The `main` branch uses `app.example.com`; a branch such as `dev` uses `dev--app.example.com`.
+Custom-domain DNS is also manual. A root `CNAME` file can claim `app.example.com`; create DNS pointing that host to `w7s.io`. Add DNS for branch-prefixed hosts such as `dev--app.example.com` when those branch custom domains should resolve. Add TXT `_w7s.example.com` with values like `owner` or `owner/repo` to restrict which GitHub repos can use hostnames on that zone. The `main` branch uses `app.example.com`; a branch such as `dev` uses `dev--app.example.com`.
 
-Apps can opt out of the default `*.w7s.cloud` route by adding `routing.defaultDomain=false` to `w7s.json`. This requires a successfully attached `CNAME` custom domain and makes the app serve only from that custom hostname.
+Apps can opt out of the default `*.w7s.io` route by adding `routing.defaultDomain=false` to `w7s.json`. This requires a successfully attached `CNAME` custom domain and makes the app serve only from that custom hostname.

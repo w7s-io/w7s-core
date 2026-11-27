@@ -18,7 +18,7 @@ Purpose: define the first scoped inventory for hosted W7S ISO 27001, ISO 27018, 
 
 | Service | URL or identifier | Purpose | Owner | Status | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| W7S Core | `w7s.cloud` | Hosted W7S deploy API, runtime router, app dispatch, usage protection, logs, custom domains, native bindings, queues, schedules, workflows, AI, and status endpoints. | TBD | In scope | `wrangler.jsonc`, `.github/workflows/deploy.yml`, `README.md` |
+| W7S Core | `w7s.io` | Hosted W7S deploy API, runtime router, app dispatch, usage protection, logs, custom domains, native bindings, queues, schedules, workflows, AI, and status endpoints. | TBD | In scope | `wrangler.jsonc`, `.github/workflows/deploy.yml`, `README.md` |
 | Account W7S | `account.w7s.io` | Private billing authority for wallets, Stripe customers, prepaid credits, reservations, usage-event settlement, and Stripe webhook processing. | TBD | In scope | `/home/gnu/account-w7s-io/wrangler.jsonc`, `/home/gnu/account-w7s-io/docs/agent/STATE.md` |
 | W7S Docs | `w7s.io` | Public product, docs, security, privacy, pricing, and user-facing trust material. | TBD | In scope | `/home/gnu/docs/docs/agent/STATE.md`, `/home/gnu/docs/.github/workflows/deploy.yml` |
 
@@ -44,8 +44,8 @@ Known from `w7s-core/wrangler.jsonc`:
 | Asset | Binding or name | Purpose | Data handled | Owner | Status |
 | --- | --- | --- | --- | --- | --- |
 | Worker | `w7s-io` | Hosted platform Worker for deploy API and runtime routing. | Deployment metadata, request metadata, logs, usage metadata, app dispatch traffic. | TBD | Confirmed |
-| Custom domain | `w7s.cloud` | Primary hosted platform domain. | User requests and API requests. | TBD | Confirmed |
-| Wildcard route | `*.w7s.cloud/*` | Default app routing under owner/repo paths. | Customer app request routing metadata and traffic. | TBD | Confirmed |
+| Custom domain | `w7s.io` | Primary hosted platform domain. | User requests and API requests. | TBD | Confirmed |
+| Wildcard route | `*.w7s.io/*` | Default app routing under owner/repo paths. | Customer app request routing metadata and traffic. | TBD | Confirmed |
 | Workers for Platforms Dispatch Namespace | `w7s-isolate` | User Worker upload and dispatch namespace. | Customer Worker scripts and runtime requests. | TBD | Confirmed |
 | Workers KV | `DEPLOYMENTS_KV`, namespace id `8352f7268600497592a71a666b73ab1a` | Deployment records, static manifests, route mappings, usage rollups, app limit state, logs, binding token mappings, workflow activity state. | Platform metadata and operational telemetry. | TBD | Confirmed |
 | R2 bucket | `w7s-io-static-assets` | Deployed frontend assets. | Customer static assets. | TBD | Confirmed |
@@ -69,7 +69,7 @@ Needs verification:
 - Confirm Cloudflare account members and roles.
 - Confirm API tokens used by GitHub Actions, local deploys, and services.
 - Confirm account-level audit log availability and retention.
-- Confirm zone settings for `w7s.cloud` and `w7s.io`.
+- Confirm zone settings for `w7s.io` and `w7s.io`.
 
 ## GitHub Assets
 
@@ -130,7 +130,7 @@ Needs verification:
 ### Deploy Flow
 
 1. GitHub Actions obtains or provides repository authorization.
-2. Deploy request reaches `w7s.cloud`.
+2. Deploy request reaches `w7s.io`.
 3. W7S verifies GitHub repository access.
 4. W7S reads deployment archive and `w7s.json`.
 5. W7S provisions or reuses Cloudflare resources.
@@ -144,7 +144,7 @@ Data categories: GitHub repo metadata, deployment metadata, customer static asse
 
 ### Runtime Request Flow
 
-1. Request reaches `w7s.cloud`, wildcard `*.w7s.cloud`, or a custom domain route.
+1. Request reaches `w7s.io`, wildcard `*.w7s.io`, or a custom domain route.
 2. W7S resolves the deployment from KV route metadata.
 3. W7S checks app suspension and usage limits.
 4. Static requests are served from R2 or backend requests are dispatched through the dispatch namespace.

@@ -128,10 +128,12 @@ Query `w7s_platform_events` for `runtime_request` rows by repository, environmen
 After deployment, verify backend metadata with:
 
 ```sh
-curl -fsS https://w7s.cloud/health
+curl -fsS https://w7s.io/health
 ```
 
 The response must expose `branch`, `commitHash`, and `deployedAt`.
+
+Also verify an existing default deployment from both domain families during the compatibility period. The canonical URL is `https://<owner>.w7s.io/<repo>/`; the corresponding `w7s.cloud` URL must return the same deployment until legacy routing is retired.
 
 ## Deployment failure diagnostics
 

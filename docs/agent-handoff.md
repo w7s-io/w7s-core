@@ -6,7 +6,7 @@ As of the latest docs update:
 
 - `w7s-io` is deployed from GitHub Actions on push to `main`.
 - `W7S_ATTACH_WILDCARD_ROUTE=true` is set in GitHub repo variables.
-- The Worker route `*.w7s.cloud/*` is attached by the deploy workflow.
+- The Worker route `*.w7s.io/*` is attached by the deploy workflow.
 - Wildcard DNS is expected to be managed manually.
 - `backend/`, `worker/`, and static frontend deploys are supported.
 - Native backends can declare per-app KV, R2, D1, Durable Objects, Hyperdrive, queues, schedules, workflows, vars, and secrets in `w7s.json`.
@@ -36,7 +36,7 @@ As of the latest docs update:
 - The Telegram bot webhook is `POST /api/v1/telegram/webhook`. Repo subscribers can pass `telegram-chat-id` through `w7s-io/w7s-cloud@v1`; W7S stores the chat id by repo/environment for deploy notifications, app suspension alerts, and future payment-request notifications.
 - Root `CNAME` files can attach app custom-domain routes when the W7S token can manage that Cloudflare zone.
 - Custom domains use soft TXT verification: the latest deploy wins when TXT is absent, `_w7s.<zone>` becomes an owner/repo allowlist when present, and TXT mismatches block hostname attachment.
-- Empty org roots such as `https://sadasant.w7s.cloud/` show deploy-help HTML instead of a plain 404.
+- Empty org roots such as `https://sadasant.w7s.io/` show deploy-help HTML instead of a plain 404.
 - The demo repo `guerrerocarlos/w7s-io-demo` deploys successfully through the reusable deploy action.
 - The example repo `w7s-io/example-fullstack-ts` exists as a reusable fullstack TypeScript starter.
 
@@ -117,8 +117,8 @@ When starting work:
 5. Check health:
 
    ```sh
-   curl -fsS https://w7s.cloud/health
-   curl -fsS https://w7s.cloud/api/v1/health
+   curl -fsS https://w7s.io/health
+   curl -fsS https://w7s.io/api/v1/health
    ```
 
    A current GitHub Actions deploy should report `commitId`, `branch`, and `deployedAt`.

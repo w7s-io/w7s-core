@@ -90,7 +90,7 @@ This file tracks the main known gaps after the current deploy core, runtime rout
   - DNS records remain manual.
 
 - **Wildcard DNS**
-  - `*.w7s.cloud` DNS is expected to exist outside this repo's automation.
+  - `*.w7s.io` DNS is expected to exist outside this repo's automation.
 
 - **Accounting and limits**
   - Daily KV usage rollups exist for runtime, deploy, RPC, queue, schedule, and workflow paths.

@@ -49,6 +49,16 @@ const signedGitHubOidcToken = async (params: {
 };
 
 describe("GitHub repository authorization", () => {
+  it("accepts the canonical hosted-domain OIDC audience", async () => {
+    const { token, jwk } = await signedGitHubOidcToken({
+      kid: "oidc-w7s-io",
+      repository: "w7s-io/demo",
+      audience: "https://w7s.io"
+    });
+    const fetchImpl = vi.fn(async () => Response.json({ keys: [jwk] }));
+    await expect(verifyGitHubRepoAccess({ token, owner: "w7s-io", repo: "demo", fetchImpl })).resolves.toBe(true);
+  });
+
   it("accepts a signed GitHub Actions OIDC token for the requested repository", async () => {
     const { token, jwk } = await signedGitHubOidcToken({
       kid: "oidc-valid",

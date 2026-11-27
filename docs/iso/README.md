@@ -4,7 +4,7 @@ This folder is the execution workspace for making hosted W7S ready for ISO 27001
 
 ## Objective
 
-Prepare `w7s.cloud` and its supporting services for an external certification path by building a real Information Security Management System, privacy management controls, and audit evidence.
+Prepare `w7s.io` and its supporting services for an external certification path by building a real Information Security Management System, privacy management controls, and audit evidence.
 
 ## Standards
 
@@ -16,7 +16,7 @@ Prepare `w7s.cloud` and its supporting services for an external certification pa
 
 Initial scope is intentionally tight:
 
-- Hosted W7S control plane at `w7s.cloud`.
+- Hosted W7S control plane at `w7s.io`.
 - Account and billing service at `account.w7s.io`.
 - Public docs and landing surfaces at `w7s.io`.
 - GitHub Actions based deploy path.

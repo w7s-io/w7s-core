@@ -28,7 +28,7 @@ import { htmlIndexableHeaders, platformSeoResponse } from "./seo";
 import { handleTailEvents } from "./logs";
 import { enforceCookiePolicy } from "./security";
 import { resolveCustomDomainRouteMappings } from "./storage/deployments";
-import { cleanHost, getBaseDomain, resolveRuntimeHost } from "./runtime/host";
+import { cleanHost, getBaseDomainForHost, getPlatformBaseDomains, resolveRuntimeHost } from "./runtime/host";
 import {
   handleDeployStatus,
   handleTelegramWebhook,
@@ -53,7 +53,7 @@ const resolveCustomDomainRuntimeRequest = async (c: Context<{ Bindings: Env }>) 
   const request = c.req.raw;
   const url = new URL(request.url);
   const host = cleanHost(request.headers.get("host") || url.host);
-  if (host === getBaseDomain(c.env) || resolveRuntimeHost(request, c.env)) return null;
+  if (getPlatformBaseDomains(c.env).includes(host) || resolveRuntimeHost(request, c.env)) return null;
 
   const customDomains = await resolveCustomDomainRouteMappings(c.env, host, url.pathname);
   if (customDomains.length === 0) return null;
@@ -65,7 +65,9 @@ const resolveCustomDomainRuntimeRequest = async (c: Context<{ Bindings: Env }>) 
 
 app.use("*", async (c, next) => {
   await next();
-  c.res = enforceCookiePolicy(c.res, c.env.W7S_BASE_DOMAIN);
+  const url = new URL(c.req.url);
+  const host = cleanHost(c.req.header("host") || url.host);
+  c.res = enforceCookiePolicy(c.res, getBaseDomainForHost(host, c.env) ?? c.env.W7S_BASE_DOMAIN);
 });
 
 app.use("*", async (c, next) => {

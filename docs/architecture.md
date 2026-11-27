@@ -150,7 +150,7 @@ POST /api/v1/deploy
 ```
 
 ```text
-GET https://<org>.w7s.cloud/<repo>/<path>
+GET https://<org>.w7s.io/<repo>/<path>
   -> resolve org from host
   -> resolve repo from first path segment, or same-name org root repo
   -> load deployment record from KV

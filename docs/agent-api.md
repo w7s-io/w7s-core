@@ -7,10 +7,10 @@ W7S exposes a read-only agent-facing API for tools that need to inspect reposito
 Public discovery documents:
 
 ```text
-GET https://w7s.cloud/agent.json
-GET https://w7s.cloud/.well-known/agent.json
-GET https://w7s.cloud/api/v1/agent/openapi.json
-GET https://w7s.cloud/api/v1/agent/manifest-schema
+GET https://w7s.io/agent.json
+GET https://w7s.io/.well-known/agent.json
+GET https://w7s.io/api/v1/agent/openapi.json
+GET https://w7s.io/api/v1/agent/manifest-schema
 ```
 
 `agent.json` describes the W7S service, GitHub OIDC authentication, the read-only action set, docs links, and endpoint templates.
@@ -30,7 +30,7 @@ The token must be authorized for the requested `<owner>/<repo>`. Legacy GitHub A
 Read consolidated state:
 
 ```text
-GET https://w7s.cloud/api/v1/agent/repos/<owner>/<repo>?environment=production
+GET https://w7s.io/api/v1/agent/repos/<owner>/<repo>?environment=production
 ```
 
 The response includes:

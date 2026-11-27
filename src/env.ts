@@ -57,6 +57,7 @@ export interface Env {
   W7S_WORKER_NAME?: string;
   W7S_RUNTIME_CACHE_SCOPE?: string;
   W7S_BASE_DOMAIN?: string;
+  W7S_LEGACY_BASE_DOMAINS?: string;
   W7S_STATUS_COMPONENTS_JSON?: string;
   W7S_STATUS_REGIONS_JSON?: string;
   W7S_STATUS_INCIDENTS_JSON?: string;

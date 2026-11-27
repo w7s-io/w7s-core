@@ -59,7 +59,18 @@ describe("generic wildcard domains", () => {
 
   it("rejects the platform wildcard before external requests", async () => {
     const fetch = provider(["example"]);
-    await expect(planCustomDomainClaims({ env: createTestEnv(), routes: [{ hostname: "*.w7s.cloud", pathPrefix: "/" }], orgSlug: "example", repoSlug: "app" })).rejects.toThrow(/platform domain/);
+    await expect(planCustomDomainClaims({
+      env: baseTestEnv({ CLOUDFLARE_API_TOKEN: "test", W7S_BASE_DOMAIN: "w7s.io", W7S_LEGACY_BASE_DOMAINS: "w7s.cloud" }),
+      routes: [{ hostname: "*.w7s.cloud", pathPrefix: "/" }],
+      orgSlug: "example",
+      repoSlug: "app"
+    })).rejects.toThrow(/platform domain/);
+    await expect(planCustomDomainClaims({
+      env: baseTestEnv({ CLOUDFLARE_API_TOKEN: "test", W7S_BASE_DOMAIN: "w7s.io", W7S_LEGACY_BASE_DOMAINS: "w7s.cloud" }),
+      routes: [{ hostname: "*.w7s.io", pathPrefix: "/" }],
+      orgSlug: "example",
+      repoSlug: "app"
+    })).rejects.toThrow(/platform domain/);
     expect(fetch).not.toHaveBeenCalled();
   });
 

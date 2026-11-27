@@ -1,6 +1,10 @@
 const apiToken = process.env.CLOUDFLARE_API_TOKEN?.trim();
 const accountId = process.env.CLOUDFLARE_ACCOUNT_ID?.trim() || process.env.ACCOUNT_ID?.trim();
-const zoneName = process.env.W7S_ZONE_NAME?.trim() || "w7s.cloud";
+const zoneName = process.env.W7S_ZONE_NAME?.trim() || "w7s.io";
+const legacyBaseDomains = (process.env.W7S_LEGACY_BASE_DOMAINS?.trim() || "w7s.cloud")
+  .split(",")
+  .map((domain) => domain.trim().toLowerCase())
+  .filter((domain) => domain && domain !== zoneName);
 const deploymentsKvName = process.env.W7S_DEPLOYMENTS_KV_NAME?.trim() || "w7s-io-deployments";
 const attachWildcardRoute = /^(1|true|yes|on)$/i.test(
   process.env.W7S_ATTACH_WILDCARD_ROUTE?.trim() || ""
@@ -93,6 +97,30 @@ const ensureWorkerRoute = async ({ zoneId, pattern }) => {
   }
 };
 
+const ensureWildcardDns = async ({ zoneId, zoneName }) => {
+  const wildcardName = `*.${zoneName}`;
+  const result = await cfRequest(
+    "GET",
+    `/zones/${encodeURIComponent(zoneId)}/dns_records?name=${encodeURIComponent(wildcardName)}&per_page=100`
+  );
+  const records = Array.isArray(result) ? result : [];
+  const existing = records.find((record) => record?.name === wildcardName);
+  if (existing) {
+    if (!existing.proxied) {
+      throw new Error(`${wildcardName} exists but is not proxied, so W7S cannot receive default app traffic.`);
+    }
+    return;
+  }
+  await cfRequest("POST", `/zones/${encodeURIComponent(zoneId)}/dns_records`, {
+    type: "A",
+    name: wildcardName,
+    content: "192.0.2.1",
+    proxied: true,
+    ttl: 1
+  });
+  console.log(`Created proxied wildcard DNS record ${wildcardName}.`);
+};
+
 const findKvNamespaceId = async () => {
   const result = await cfRequest(
     "GET",
@@ -137,22 +165,19 @@ const listCustomDomainHostnames = async (namespaceId) => {
 };
 
 const zones = await listZones();
+const platformDomains = [zoneName, ...legacyBaseDomains];
+for (const domain of platformDomains) {
+  const zone = resolveZoneForHostname(zones, domain);
+  if (!zone?.id) throw new Error(`Unable to find Cloudflare zone for ${domain}.`);
+  await ensureWorkerRoute({ zoneId: zone.id, pattern: `${domain}/*` });
+  if (attachWildcardRoute) {
+    await ensureWorkerRoute({ zoneId: zone.id, pattern: `*.${domain}/*` });
+  }
+}
+
 const baseZone = resolveZoneForHostname(zones, zoneName);
-if (!baseZone?.id) {
-  throw new Error(`Unable to find Cloudflare zone for ${zoneName}.`);
-}
-
-await ensureWorkerRoute({
-  zoneId: baseZone.id,
-  pattern: `${zoneName}/*`
-});
-
-if (attachWildcardRoute) {
-  await ensureWorkerRoute({
-    zoneId: baseZone.id,
-    pattern: `*.${zoneName}/*`
-  });
-}
+if (!baseZone?.id) throw new Error(`Unable to find Cloudflare zone for ${zoneName}.`);
+if (attachWildcardRoute) await ensureWildcardDns({ zoneId: baseZone.id, zoneName });
 
 const kvNamespaceId = await findKvNamespaceId();
 const hostnames = await listCustomDomainHostnames(kvNamespaceId);
@@ -173,6 +198,7 @@ console.log(
     {
       reconciled: true,
       zoneName,
+      legacyBaseDomains,
       attachWildcardRoute,
       customDomains: hostnames.length
     },

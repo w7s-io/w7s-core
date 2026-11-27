@@ -4,7 +4,7 @@
 
 Production services:
 
-- `w7s.cloud`: hosted W7S deploy and runtime control plane.
+- `w7s.io`: hosted W7S deploy and runtime control plane.
 - `account.w7s.io`: account, billing, wallet, Stripe, reservation, and usage-event authority.
 - `w7s.io`: public documentation and product surface where security, privacy, and pricing promises are published.
 

@@ -36,7 +36,7 @@ CLOUDFLARE_ACCOUNT_ID
 The token must be able to:
 
 - deploy Workers;
-- manage Workers routes for `w7s.cloud`;
+- manage Workers routes for `w7s.io`;
 - read zones and manage Workers routes for any custom-domain zones W7S should attach;
 - create/read KV namespaces;
 - create/read R2 buckets;
@@ -62,7 +62,7 @@ W7S_TELEGRAM_WEBHOOK_SECRET
 ## Optional GitHub Variables
 
 ```text
-W7S_ZONE_NAME                  default: w7s.cloud
+W7S_ZONE_NAME                  default: w7s.io
 W7S_DEPLOYMENTS_KV_NAME         default: w7s-io-deployments
 W7S_STATIC_ASSETS_BUCKET        default: w7s-io-static-assets
 W7S_DISPATCH_NAMESPACE          default: w7s-isolate
@@ -73,7 +73,7 @@ W7S_COMPATIBILITY_DATE          default: 2026-05-23
 W7S_TELEGRAM_EVENTS             optional comma-separated notification event allowlist
 W7S_ADMIN_TELEGRAM_CHAT_ID       optional admin chat override, default: 63272048
 CLOUDFLARE_SAAS_ZONE_ID          optional Cloudflare for SaaS provider zone id, defaults to the W7S base zone
-CLOUDFLARE_SAAS_CNAME_TARGET     optional customer DNS target, for example customers.w7s.cloud
+CLOUDFLARE_SAAS_CNAME_TARGET     optional customer DNS target, for example customers.w7s.io
 CLOUDFLARE_SAAS_CUSTOM_ORIGIN_SERVER optional per-host custom origin server override
 ```
 
@@ -129,7 +129,7 @@ Routes are reconciled after `wrangler deploy` instead of being managed by the ge
 The public app URL model requires:
 
 ```text
-*.w7s.cloud/* -> w7s-io Worker route
+*.w7s.io/* -> w7s-io Worker route
 ```
 
 Before enabling it, any conflicting route owned by another Worker must be gone. The post-deploy route reconciler replaces conflicting exact routes when the token has route permissions.
@@ -138,12 +138,12 @@ Before enabling it, any conflicting route owned by another Worker must be gone. 
 
 The wildcard route is not enough by itself. Cloudflare DNS must also resolve org hosts.
 
-Required DNS record in the `w7s.cloud` zone:
+Required DNS record in the `w7s.io` zone:
 
 ```text
 Type: CNAME
 Name: *
-Target: w7s.cloud
+Target: w7s.io
 Proxy status: Proxied
 TTL: Auto
 ```
@@ -153,7 +153,7 @@ The current workflow does not manage this DNS record. Create it manually or use 
 If DNS is missing, requests fail before reaching W7S:
 
 ```text
-curl: (6) Could not resolve host: <org>.w7s.cloud
+curl: (6) Could not resolve host: <org>.w7s.io
 ```
 
 ## App Custom Domains
@@ -214,7 +214,7 @@ W7S does not create DNS records. The domain owner must create DNS, normally:
 ```text
 Type: CNAME
 Name: whereis
-Target: w7s.cloud
+Target: w7s.io
 Proxy status: Proxied
 TTL: Auto
 ```
@@ -224,7 +224,7 @@ For Cloudflare for SaaS custom hostnames, point DNS to the configured SaaS targe
 ```text
 Type: CNAME
 Name: www
-Target: customers.w7s.cloud
+Target: customers.w7s.io
 TTL: Auto
 ```
 
